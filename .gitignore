@@ -14,5 +14,13 @@ Thumbs.db
 
 # Misc
 *.log
-.env
+.venv/
 .env.*
+ocr/.venv/
+ocr/output/
+
+# Tesseract
+*.traineddata
+
+# Runtime artifacts
+scripts/tools/current_captcha.png

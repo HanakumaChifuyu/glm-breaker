@@ -33,25 +33,37 @@
           ...
         }:
         {
-          devShells.default = pkgs.mkShell {
-            name = "my-project-shell";
-            packages = with pkgs; [
-              pnpm
-              nodejs-slim_latest
-            ];
-            shellHook = ''
-              # Use the browsers that nixpkgs ships with playwright-driver.
-              # They are already patchelf'd for Nix, so they run without
-              # nix-ld and are reproducible across machines via flake.lock.
-              # The npm `playwright` version must match playwright-driver
-              # (currently ${pkgs.playwright-driver.version}).
-              export PLAYWRIGHT_BROWSERS_PATH="${pkgs.playwright-driver.browsers}"
-              export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
-              export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
-              exec fish
-            '';
+          devShells.default =
+            pkgs.mkShell
 
-          };
+              {
+                name = "my-project-shell";
+                packages = with pkgs; [
+                  pnpm
+                  nodejs-slim_latest
+                  uv
+                ];
+                shellHook = ''
+                  # Use the browsers that nixpkgs ships with playwright-driver.
+                  # They are already patchelf'd for Nix, so they run without
+                  # nix-ld and are reproducible across machines via flake.lock.
+                  # The npm `playwright` version must match playwright-driver
+                  # (currently ${pkgs.playwright-driver.version}).
+                  export PLAYWRIGHT_BROWSERS_PATH="${pkgs.playwright-driver.browsers}"
+                  export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+                  export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
+
+                  # Create and activate Python virtual environment
+                  # if [ ! -d .venv ]; then
+                  #   python -m venv .venv
+                  # fi
+                  # source .venv/bin/activate
+
+                  exec fish
+
+                '';
+
+              };
 
           # Chose different function for your languages
           # pkgs.stdenv.mkDerivation
