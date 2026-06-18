@@ -27,3 +27,4 @@ scripts/tools/current_captcha.png
 
 # Python
 __pycache__/
+__pycache__

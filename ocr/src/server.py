@@ -1,9 +1,10 @@
 import sys
 from io import BytesIO
 
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, File, UploadFile
+from loguru import logger
 
-from engine import recognize_chars
+from .engine import recognize_chars
 
 app = FastAPI(title="OCR Server")
 

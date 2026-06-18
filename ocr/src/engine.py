@@ -1,3 +1,6 @@
+import time
+
+from loguru import logger
 from paddleocr import PaddleOCR
 
 ocr = PaddleOCR(
@@ -10,7 +13,10 @@ ocr = PaddleOCR(
 
 
 def recognize_chars(img) -> list[tuple[str, tuple[float, float]]]:
+    t0 = time.perf_counter()
     result = ocr.predict(img)
+    elapsed = (time.perf_counter() - t0) * 1000
+    logger.info("ocr.predict took {:.1f} ms", elapsed)
     texts = result[0]["rec_texts"]
     boxes = result[0]["rec_boxes"]
     confs = result[0]["rec_scores"]

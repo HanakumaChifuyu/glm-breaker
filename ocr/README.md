@@ -16,7 +16,7 @@ uv run uvicorn server:app --reload --port 8000
 Upload an image, returns recognized characters with their center coordinates.
 
 ```bash
-curl -F "file=@captcha.png" http://localhost:8000/ocr
+curl curl -F "file=@../scripts/tools/current_captcha.png" http://localhost:8000/ocr
 ```
 
 Response:
