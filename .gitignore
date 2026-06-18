@@ -24,3 +24,6 @@ ocr/output/
 
 # Runtime artifacts
 scripts/tools/current_captcha.png
+
+# Python
+__pycache__/

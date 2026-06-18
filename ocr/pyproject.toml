@@ -7,4 +7,11 @@ requires-python = ">=3.12, < 3.13"
 dependencies = [
   "paddleocr[all]",
   "paddlepaddle-gpu @ https://paddle-whl.bj.bcebos.com/stable/cu130/paddlepaddle-gpu/paddlepaddle_gpu-3.3.1-cp312-cp312-linux_x86_64.whl",
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.34.0",
+  "ipython>=9.14.1",
+  "python-multipart>=0.0.32",
 ]
+
+[tool.pyright]
+extraPaths = ["."]
