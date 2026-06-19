@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "src/index",
+  "bin": {
+    "glm-breaker": "src/cli/enterpoint.ts"
+  },
   "scripts": {
     "lint": "eslint .",
     "format": "prettier --write .",

@@ -9,6 +9,36 @@ import {
 
 const GLM_URL = "https://open.bigmodel.cn/glm-coding";
 
+/**
+ * Open a browser page for the user to manually log in to GLM, then wait
+ * until the page is closed. Once the user finishes and closes the tab, the
+ * storage state (cookies, localStorage) is saved to {@code path}.
+ *
+ * @param path - File path for the storage-state JSON.
+ * @param cdpEndpoint - CDP endpoint of a running browser.
+ */
+export async function saveAuthState(
+  path: string,
+  cdpEndpoint: string,
+): Promise<void> {
+  const browser = await chromium.connectOverCDP(cdpEndpoint);
+  const context = await browser.newContext();
+  const page = await context.newPage();
+
+  await page.goto(GLM_URL, { waitUntil: "domcontentloaded" });
+  console.log("请在浏览器中登录，完成后关闭页面标签即可保存凭证。");
+
+  // Wait until the user closes the page (tab) manually
+  await new Promise<void>((resolve) => {
+    page.on("close", () => resolve());
+  });
+
+  await context.storageState({ path });
+  console.log(`凭证已保存至 ${path}`);
+
+  await context.close();
+}
+
 export interface GLMPageOptions {
   /** CDP endpoint of a running browser, defaults to local dev instance. */
   cdpEndpoint: string;
